@@ -8,13 +8,47 @@ Active Mode: Utilizes a user's own credentials to log in to social media platfor
 Passive Mode: Gathers publicly accessible information from social media platforms without the need for credentials. This is useful for initial reconnaissance and gathering public-facing data.
 ### Supported Platforms & Capabilities
 
-| Platform | Mode | Information Scraped | Libraries Used |
-| :--- | :--- | :--- | :--- |
-| **Instagram** | Active | Profile information, followers/following lists, recent posts, saved posts, stories, tagged posts, highlights, and direct message chat heads.  | `selenium`, `instaloader`, `reportlab`  |
-| | Passive | Profile information, followers/following lists, recent posts, likes, comments, and hashtags.  | `selenium`, `aiohttp`, `reportlab`  |
-| **Twitter** | Active | Profile information (display name, bio, location, website, joined date), number of tweets, followers/following counts, and latest tweets.  | `selenium`, `reportlab`  |
-| **Facebook** | Active | Profile homepage, about section, friends, photos, and videos.  | `selenium`, `reportlab`  |
-| **Google** | Active | Google account information using the GHunt tool, including Gaia ID, profile picture, last profile edit, and associated services (e.g., Maps, Calendar).  | `subprocess`, `reportlab`  |
+<table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Mode</th>
+      <th>Information Scraped</th>
+      <th>Libraries Used</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2"><strong>Instagram</strong></td>
+      <td>Active</td>
+      <td>Profile information, followers/following lists, recent posts, saved posts, stories, tagged posts, highlights, and direct message chat heads.</td>
+      <td><code>selenium</code>, <code>instaloader</code>, <code>reportlab</code></td>
+    </tr>
+    <tr>
+      <td>Passive</td>
+      <td>Profile information, followers/following lists, recent posts, likes, comments, and hashtags.</td>
+      <td><code>selenium</code>, <code>aiohttp</code>, <code>reportlab</code></td>
+    </tr>
+    <tr>
+      <td><strong>Twitter</strong></td>
+      <td>Active</td>
+      <td>Profile information (display name, bio, location, website, joined date), number of tweets, followers/following counts, and latest tweets.</td>
+      <td><code>selenium</code>, <code>reportlab</code></td>
+    </tr>
+    <tr>
+      <td><strong>Facebook</strong></td>
+      <td>Active</td>
+      <td>Profile homepage, about section, friends, photos, and videos.</td>
+      <td><code>selenium</code>, <code>reportlab</code></td>
+    </tr>
+    <tr>
+      <td><strong>Google</strong></td>
+      <td>Active</td>
+      <td>Google account information using the GHunt tool, including Gaia ID, profile picture, last profile edit, and associated services (e.g., Maps, Calendar).</td>
+      <td><code>subprocess</code>, <code>reportlab</code></td>
+    </tr>
+  </tbody>
+</table>
 
 # Installation
 ### Prerequisites
