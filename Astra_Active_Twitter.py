@@ -14,7 +14,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import inch
 
 #Path
-webdriver_path = '/home/deezsec/Downloads/geckodriver'  # Update the path according to your system
+webdriver_path = '/home/venkatvellapalem/Downloads/geckodriver'  # Update the path according to your system
 credentials_file = 'active_twitter_credentials.txt'
 firefox_options = Options()
 firefox_options.set_preference("dom.webnotifications.enabled", False)
