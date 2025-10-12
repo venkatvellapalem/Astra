@@ -12,7 +12,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
 #path
-webdriver_path = '/home/deezsec/Downloads/geckodriver'
+webdriver_path = '/home/venkatvellapalem/Downloads/geckodriver'
 credentials_file = 'active_facebook_credentials.txt'
 
 def log_status(message):
