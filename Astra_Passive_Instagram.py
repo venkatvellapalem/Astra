@@ -22,7 +22,7 @@ import re
 from functools import wraps
 
 # Paths and Settings
-webdriver_path = '/home/deezsec/Downloads/geckodriver'
+webdriver_path = '/home/venkatvellapalem/Downloads/geckodriver'
 credentials_file = 'passive_instagram_credentials.txt'
 firefox_options = Options()
 firefox_options.set_preference("dom.webnotifications.enabled", False)
