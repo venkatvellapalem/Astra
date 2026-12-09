@@ -1,79 +1,44 @@
 # Astra
-Astra is a powerful command-line Python framework designed for open-source intelligence (OSINT). It automates the process of gathering and parsing publicly available information from various social media platforms, consolidating user data and feeds into comprehensive, easy-to-read reports.
-### Key Features
-Astra operates in two distinct modes: **Active** and **Passive**.
 
-Active Mode: Utilizes a user's own credentials to log in to social media platforms and scrape information from a target profile. This method is ideal for gathering more extensive and private data, such as a user's followers list, following list, saved posts, and direct message chat heads.
+A Python command-line project for collecting social platform information and producing PDF reports. Platform-specific scripts use browser automation and supporting libraries for Instagram, Facebook, Twitter, and Google workflows.
 
-Passive Mode: Gathers publicly accessible information from social media platforms without the need for credentials. This is useful for initial reconnaissance and gathering public-facing data.
-### Supported Platforms & Capabilities
+## Included modules
 
-<table>
-  <thead>
-    <tr>
-      <th>Platform</th>
-      <th>Mode</th>
-      <th>Information Scraped</th>
-      <th>Libraries Used</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="2"><strong>Instagram</strong></td>
-      <td>Active</td>
-      <td>Profile information, followers/following lists, recent posts, saved posts, stories, tagged posts, highlights, and direct message chat heads.</td>
-      <td><code>selenium</code>, <code>instaloader</code>, <code>reportlab</code></td>
-    </tr>
-    <tr>
-      <td>Passive</td>
-      <td>Profile information, followers/following lists, recent posts, likes, comments, and hashtags.</td>
-      <td><code>selenium</code>, <code>aiohttp</code>, <code>reportlab</code></td>
-    </tr>
-    <tr>
-      <td><strong>Twitter</strong></td>
-      <td>Active</td>
-      <td>Profile information (display name, bio, location, website, joined date), number of tweets, followers/following counts, and latest tweets.</td>
-      <td><code>selenium</code>, <code>reportlab</code></td>
-    </tr>
-    <tr>
-      <td><strong>Facebook</strong></td>
-      <td>Active</td>
-      <td>Profile homepage, about section, friends, photos, and videos.</td>
-      <td><code>selenium</code>, <code>reportlab</code></td>
-    </tr>
-    <tr>
-      <td><strong>Google</strong></td>
-      <td>Active</td>
-      <td>Google account information using the GHunt tool, including Gaia ID, profile picture, last profile edit, and associated services (e.g., Maps, Calendar).</td>
-      <td><code>subprocess</code>, <code>reportlab</code></td>
-    </tr>
-  </tbody>
-</table>
+| Platform | Files |
+| --- | --- |
+| Instagram | `Astra_Active_Instagram.py`, `Astra_Passive_Instagram.py` |
+| Facebook | `Astra_Active_Facebook.py` |
+| Twitter | `Astra_Active_Twitter.py` |
+| Google | `Astra_Active_Google.py` |
 
-# Installation
-### Prerequisites
-Astra requires Python 3. You must also install the Geckodriver for Mozilla Firefox and specify its path in the respective Python scripts. The `webdriver_path` variable is currently set to `/home/venkatvellapalem/Downloads/geckodriver` but should be updated for your local environment.
-### Dependencies
-Install the necessary Python libraries using the `requirements.txt` file.
+The launcher displays additional menu options whose corresponding scripts are not included. Active and passive labels in the current launcher also differ from the original documentation. Review `main.py` and the selected module before use.
+
+## Setup
+
+Use Python 3, Firefox, and a compatible Geckodriver installation.
+
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/venkatvellapalem/Astra.git
+cd Astra
+python -m venv .venv
 ```
-The dependencies include `selenium`, `reportlab`, `pyautogui`, `instaloader`, and `ghunt`.
-### GHunt Setup
-For the Google module, you must manually install and configure GHunt before running the script. The tool assumes **GHunt** is already set up and authenticated on your local machine.
-# Usage
-To start Astra, run the `main.py` script from your terminal:
+
+Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in Windows PowerShell.
+
 ```bash
-python3 main.py
+python -m pip install -r requirements.txt
 ```
-The tool will first check for all necessary dependencies. If any are missing, it will notify you and prompt you to install them.
 
-Next, it will ask if you have the target's credentials. Your answer will determine whether Astra runs in **Active** or **Passive mode**.
+Update hard-coded browser driver paths in the platform scripts to match your machine. The Google module requires separately configured GHunt access. Some launcher paths expect local credential files; review the source for the selected module and keep those files outside version control.
 
-Follow the on-screen prompts to select the social media platform and enter the target's username or email.
+## Entry point
 
-Astra will create a dedicated folder for the target and save all collected data, including a comprehensive PDF report with screenshots.
-# License
-Astra is licensed under the **MIT License**.
+`main.py` provides the interactive launcher and dependency check. Platform support depends on the included script, browser compatibility, login state, and current site behavior. Several menu paths require fixes before they can run successfully.
 
-This license allows for the free use, modification, and distribution of the software, as long as the copyright notice and license text are included in all copies. The software is provided "as is," and the authors are not liable for any damages that may arise from its use.
+## Responsible use
+
+Use the project for your own accounts or explicitly authorized research. Access is limited by the account's permissions and platform rules. Reports and screenshots may contain personal information and should be handled accordingly.
+
+## Credits and license
+
+Developed by Team Twilight. Distributed under [MIT](LICENSE).
